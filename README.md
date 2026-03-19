@@ -1,160 +1,83 @@
-# LabOS / labos-claw v1.0
+# LabOS / labos-claw
 
-> "AI is exoskeleton, humans are the brain. Mediocrity doesn't deserve research. LabOS only amplifies true genius."
+> **"AI 是外骨骼，人类才是大脑。"** — 人类首个科研工业化操作系统。
 
-**LabOS** is the world's first "Research Industrial Operating System" — a multi-agent platform that parasitizes the OpenClaw (zeroclaw) runtime to deliver a complete research automation pipeline.
+## 这是什么
 
-## Architecture
+LabOS 寄生于 OpenClaw（325k Star），注入 6 个专业化科研 Agent，用 .mii 协议让它们像真实团队一样协作——而不是像 LangChain 那样串行调用。
+
+**核心哲学**：AI 不替你思考，AI 放大你的思考。
+
+## 六大 Agent
+
+| Agent | Codename | 做什么 | 不做什么 |
+|-------|----------|--------|----------|
+| Dr. Reed 🎓 | 战略导师 | 苏格拉底式拷问你的大纲，拆解任务 | 帮你写论文 |
+| Rick 🔭 | 前沿情报员 | 跨学科引用异常检测，GitHub 监控 | 关键词匹配 |
+| Zoe 🔬 | 深度分析师 | 三层阅读法拆论文，找 Frankenstein | 编造引用 |
+| Alex 🔧 | 验证工程师 | Docker 沙箱跑代码，DVI 复现指数 | 改超参数 |
+| Ame 📋 | 助管 | PPT/报告/飞书文档/实验记录 | 参与研究决策 |
+| Vicky ⚡ | 火花 | 微信公众号+Twitter 扫描，跨学科疯狂连接 | 告诉你有什么用 |
+
+## .mii 协议
 
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│                      OpenClaw (zeroclaw)                        │
-│  Gateway · Channels · Memory · Cron · Tools · Security         │
-├─────────────────────────────────────────────────────────────────┤
-│                      labos-core (.mii Protocol)                 │
-│  Session Room · Heartbeat · Ambition/Constraint · Quest Board  │
-├─────────────────────────────────────────────────────────────────┤
-│                      labos-claw (Agent Matrix)                  │
-│  Dr. Reed 🎓 · Rick 🔭 · Zoe 🔬 · Alex 🔧                     │
-└─────────────────────────────────────────────────────────────────┘
+传统 DAG:    A → B → C （断了就崩）
+.mii 协议:   A ⟷ B ⟷ C （共享会话室，独立运作）
 ```
 
-## Agents
+- **虚拟组会**：所有 Agent 订阅同一个 Session Room
+- **野心与约束**：每个 Agent 有明确目标和不可逾越的边界
+- **主动心跳**：Dr. Reed 每 12 小时唤醒团队汇报进度
+- **Git-Native**：Agent 不直接写文件，所有产出走 PR
 
-| Agent | Codename | Role | Ambition | Constraint |
-|-------|----------|------|----------|------------|
-| Dr. Reed | The Mentor | Gatekeeper & Orchestrator | Ensure research quality | Reject vague proposals |
-| Rick | The Scout | Frontier Intelligence | Find cutting-edge research | Prioritize anomalies over keywords |
-| Zoe | The Analyst | Paper Deconstruction | Find logical flaws | Base on published literature only |
-| Alex | The Engineer | Code Reproduction | Code must run | Never modify original hyperparameters |
-
-## Quick Start
-
-### Prerequisites
-- Python 3.10+
-- Docker (optional, for sandbox execution)
-- OpenClaw/zeroclaw runtime
-
-### Installation
+## 快速开始
 
 ```bash
-# Clone the repository
 git clone https://github.com/Sqqlcyy/labos-claw.git
-cd labos-claw
-
-# Install labos-core
-cd labos-core
+cd labos-claw/labos-core
 pip install -e .
-
-# Initialize workspace
 labos init
+labos session --name "my-research" --conference KDD
 ```
 
-### Usage
+## 用户流程
 
-```bash
-# Start a research session
-labos session --name "graph-mamba" --conference KDD
-
-# Analyze a paper
-labos analyze https://arxiv.org/abs/2401.xxxxx
-
-# Reproduce a paper's code
-labos reproduce https://github.com/user/repo
-
-# Search for papers
-labos search --query "graph neural networks mamba" --tool openalex
-
-# Generate daily digest
-labos digest
-
-# Check system status
-labos status
-
-# View DVI scores
-labos dvi
-
-# Check your PoC score
-labos poc
+```
+你提交大纲 → Dr. Reed 拷问你 → 你修改 → 通过
+  → Rick 找论文 → Zoe 拆论文 → Alex 跑代码
+  → Ame 写报告 → Vicky 扔了个 idea 进来不知道有没有用
+  → 你基于真实基线开始写自己的方法
 ```
 
-## .mii Protocol
-
-The **Multi-agent Intelligent Interchange** protocol replaces traditional DAG-based agent chains with an "Asynchronous Multi-agent Game" model:
-
-- **Session Room**: Agents share a virtual meeting room (like a Feishu group)
-- **Independent Ambition & Constraint**: Each agent has goals and boundaries
-- **Heartbeat**: Periodic progress monitoring even when humans are away
-- **Git-Native**: All outputs go through git push → PR → human merge
-
-## User Flow (Happy Path)
-
-1. **Initiation**: User starts a LabOS session
-2. **Proposal**: User submits research outline to Dr. Reed
-3. **Gatekeeping**: Dr. Reed uses Socratic questioning to attack weak points
-4. **Tasking**: Approved proposal → RPG-style task flow (Epic → Quest → Task)
-5. **Scouting**: Rick finds related papers via OpenAlex + GitHub
-6. **Deconstruction**: Zoe performs three-layer paper analysis
-7. **Execution**: Alex reproduces code in Docker sandbox
-8. **Delivery**: Real metrics + DVI report delivered to user
-
-## Project Structure
+## 项目结构
 
 ```
 labos-claw/
-├── .zeroclaw/workspace/          # OpenClaw workspace integration
-│   ├── config.toml               # Workspace configuration
-│   └── skills/                   # Agent skill definitions
-│       ├── dr-reed/              # Dr. Reed (The Mentor)
-│       ├── rick/                 # Rick (The Scout)
-│       ├── zoe/                  # Zoe (The Analyst)
-│       └── alex/                 # Alex (The Engineer)
-├── labos-core/                   # Python package
-│   ├── pyproject.toml
-│   └── labos_core/
-│       ├── protocol/             # .mii protocol layer
-│       │   ├── mii.py            # Session rooms & message passing
-│       │   ├── heartbeat.py      # Progress monitoring engine
-│       │   ├── ambition.py       # Agent ambition/constraint system
-│       │   └── quest.py          # RPG-style task decomposition
-│       ├── agents/               # Agent implementations
-│       │   ├── dr_reed.py        # The Mentor
-│       │   ├── rick.py           # The Scout
-│       │   ├── zoe.py            # The Analyst
-│       │   └── alex.py           # The Engineer
-│       ├── tools/                # Shared tools
-│       │   ├── openalex.py       # Academic paper search
-│       │   ├── github.py         # GitHub repo monitoring
-│       │   ├── pdf_analyzer.py   # PDF content extraction
-│       │   └── docker_runner.py  # Docker sandbox execution
-│       ├── sandbox/              # Docker configurations
-│       ├── telemetry/            # Data collection
-│       │   ├── dvi.py            # Document Verification Index
-│       │   └── human_gas.py      # Human-Gas PoC scoring
-│       └── cli/                  # Command-line interface
-├── sandbox/                      # Docker sandbox images
-│   ├── Dockerfile.cuda           # CUDA-enabled sandbox
-│   └── Dockerfile.cpu            # CPU-only sandbox
-├── tests/                        # Test suite
-└── examples/                     # Usage examples
+├── .zeroclaw/workspace/skills/   # 6 个 Agent 的技能定义
+├── labos-core/                   # Python 核心包
+│   ├── protocol/                 # .mii 协议
+│   ├── agents/                   # Agent 实现
+│   ├── tools/                    # OpenAlex, GitHub, PDF, Docker
+│   ├── telemetry/                # DVI, Human-Gas PoC
+│   └── cli/                      # 命令行
+├── sandbox/                      # Docker 沙箱
+├── examples/                     # 演示脚本
+└── docs/                         # 文档
 ```
 
-## Telemetry & Agora Vision
+## 技术栈
 
-- **DVI (Document Verification Index)**: Tracks paper reproduction success globally
-- **Human-Gas (PoC)**: Measures researcher capability through interaction patterns
-- **RedTAO Database**: Global paper reproducibility knowledge base (future)
+Rust (OpenClaw 底座) · Python 3.10+ (协议层) · Docker (沙箱) · OpenAlex/GitHub API · SQLite · Click/Rich CLI
 
-## Development Roadmap
+## 数据资产
 
-- **P0 (Current)**: Core agent implementations, .mii protocol, workspace integration
-- **P1 (Alpha)**: Virtual group meetings, task routing, Feishu/Discord integration
-- **P2 (Beta)**: E2B cloud sandbox, Cockpit frontend, Pro subscription
-
-## License
-
-MIT
+- **DVI 数据库**：全球论文可复现性追踪
+- **Human-Gas PoC**：你的科研能力证明积分
+- **RedTAO**：为 Agora 人才资本协议积攒底层资产
 
 ---
 
 *"We are building the factory that builds the future."*
+
+GitHub: https://github.com/Sqqlcyy/labos-claw

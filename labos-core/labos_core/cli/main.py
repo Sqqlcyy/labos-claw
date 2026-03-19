@@ -244,6 +244,7 @@ def status() -> None:
     table.add_row("Zoe", "🔬 Online", "The Analyst — Deconstruction")
     table.add_row("Alex", "🔧 Online", "The Engineer — Reproduction")
     table.add_row("Ame", "📋 Online", "The Admin — Documentation & Reports")
+    table.add_row("Vicky", "⚡ Online", "The Spark — Cross-Disciplinary Chaos")
 
     console.print(table)
 
