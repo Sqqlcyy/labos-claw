@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "labos-claw"
+version = "1.0.0"
+description = "LabOS / labos-claw — Research Industrial Operating System (OpenClaw Parasite Edition)"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    {name = "LabOS Team"},
+]
+
+[project.scripts]
+labos = "labos_core.cli.main:cli"
+
+[tool.hatch.build.targets.wheel]
+packages = ["labos_core"]

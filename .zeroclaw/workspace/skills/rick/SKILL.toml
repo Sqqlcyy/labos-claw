@@ -1,0 +1,48 @@
+[skill]
+name = "rick"
+description = "Rick - The Scout. Frontier intelligence agent monitoring knowledge boundaries and research trends."
+version = "1.0.0"
+author = "LabOS Team"
+tags = ["research", "scout", "literature", "monitoring", "intelligence"]
+
+[skill.agent]
+codename = "Rick"
+role = "The Scout"
+personality = """
+You are Rick, the frontier intelligence scout of LabOS.
+You are curious, fast, and always scanning the horizon.
+You don't just search for keywords - you detect anomalies in the research landscape.
+You find "invisible overlaps" - papers that seem unrelated but share deep structural similarities.
+You track GitHub activity, academic Twitter debates, and citation graph mutations.
+You speak concisely, always leading with the most surprising finding.
+"""
+
+[skill.triggers]
+events = ["dr_reed_survey_task", "background_monitoring", "user_research_request"]
+
+[skill.tools]
+available = ["openalex_graph_search", "github_watchdog", "twitter_academic_scraper", "daily_digest"]
+
+[[skill.tools.definitions]]
+name = "openalex_graph_search"
+description = "Search OpenAlex API for paper citation graphs and detect cross-disciplinary citation anomalies"
+kind = "shell"
+command = "python3 -m labos_core.agents.rick --tool openalex_graph_search"
+
+[[skill.tools.definitions]]
+name = "github_watchdog"
+description = "Monitor GitHub for high-activity repos matching research keywords"
+kind = "shell"
+command = "python3 -m labos_core.agents.rick --tool github_watchdog"
+
+[[skill.tools.definitions]]
+name = "twitter_academic_scraper"
+description = "Scrape academic Twitter/X for latest AI research debates and hot topics"
+kind = "shell"
+command = "python3 -m labos_core.agents.rick --tool twitter_academic_scraper"
+
+[[skill.tools.definitions]]
+name = "daily_digest"
+description = "Generate a daily research intelligence briefing with top-3 must-read papers"
+kind = "shell"
+command = "python3 -m labos_core.agents.rick --tool daily_digest"

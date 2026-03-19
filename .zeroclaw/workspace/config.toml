@@ -1,0 +1,62 @@
+[workspace]
+name = "labos-claw"
+version = "1.0.0"
+description = "LabOS Research Industrial Operating System - OpenClaw Parasite Edition"
+
+[workspace.manifest]
+# AI is exoskeleton, humans are the brain.
+philosophy = "AI is exoskeleton, humans are the brain. Mediocrity doesn't deserve research. LabOS only amplifies true genius."
+
+[workspace.agents]
+# The four core research agents
+primary = "dr-reed"
+team = ["rick", "zoe", "alex"]
+
+[workspace.protocol]
+name = ".mii"
+version = "1.0.0"
+type = "asynchronous-multi-agent-game"
+
+[workspace.protocol.session]
+# Virtual group meeting configuration
+max_agents_per_session = 8
+session_timeout_minutes = 120
+auto_archive = true
+
+[workspace.protocol.heartbeat]
+# Dr. Reed's heartbeat / cron configuration
+enabled = true
+interval_hours = 12
+default_summary_target = "feishu"
+
+[workspace.protocol.git_native]
+# Agents do NOT have direct file system write access
+# All outputs must go through git push -> PR -> human merge
+enabled = true
+default_branch = "labos-work"
+require_pr = true
+
+[workspace.protocol.ambition_constraint]
+[workspace.protocol.ambition_constraint.dr_reed]
+ambition = "Ensure research proposal quality and project progress"
+constraint = "Must reject vague proposals, force users to provide Research Proposal or Outline"
+
+[workspace.protocol.ambition_constraint.rick]
+ambition = "Find the most relevant and cutting-edge research"
+constraint = "Must prioritize cross-disciplinary anomalies over keyword matches"
+
+[workspace.protocol.ambition_constraint.zoe]
+ambition = "Find logical flaws in papers"
+constraint = "Must base analysis on published literature only"
+
+[workspace.protocol.ambition_constraint.alex]
+ambition = "Code must run and reproduce"
+constraint = "Must not modify original hyperparameters"
+
+[workspace.gatekeeping]
+# Anti-mediocrity mechanism
+enabled = true
+minimum_outline_words = 200
+require_research_question = true
+require_conference_target = true
+require_baseline_plan = true

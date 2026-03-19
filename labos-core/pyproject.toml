@@ -1,0 +1,68 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "labos-core"
+version = "1.0.0"
+description = "LabOS Core - .mii Protocol Layer for Multi-Agent Research Orchestration"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    {name = "LabOS Team"},
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "httpx>=0.27.0",
+    "pydantic>=2.0.0",
+    "rich>=13.0.0",
+    "click>=8.0.0",
+    "pyyaml>=6.0",
+    "aiofiles>=23.0.0",
+    "pdfplumber>=0.10.0",
+    "arxiv>=2.0.0",
+    "semanticscholar>=0.7.0",
+    "docker>=7.0.0",
+    "gitpython>=3.1.0",
+    "pandas>=2.0.0",
+    "networkx>=3.0",
+    "matplotlib>=3.7.0",
+    "jinja2>=3.1.0",
+    "python-dateutil>=2.8.0",
+    "croniter>=1.4.0",
+    "cryptography>=41.0.0",
+    "toml>=0.10.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.23.0",
+    "ruff>=0.4.0",
+    "mypy>=1.0.0",
+]
+
+[project.scripts]
+labos = "labos_core.cli.main:cli"
+labos-core = "labos_core.cli.main:cli"
+
+[tool.hatch.build.targets.wheel]
+packages = ["labos_core"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
