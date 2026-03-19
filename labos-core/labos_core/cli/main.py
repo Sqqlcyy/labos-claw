@@ -243,6 +243,7 @@ def status() -> None:
     table.add_row("Rick", "🔭 Online", "The Scout — Intelligence")
     table.add_row("Zoe", "🔬 Online", "The Analyst — Deconstruction")
     table.add_row("Alex", "🔧 Online", "The Engineer — Reproduction")
+    table.add_row("Ame", "📋 Online", "The Admin — Documentation & Reports")
 
     console.print(table)
 
@@ -314,6 +315,70 @@ def poc(user_id: str) -> None:
         title="🏆 Proof of Capability",
         border_style="yellow",
     ))
+
+
+@cli.command()
+@click.option("--type", "-t", "doc_type", default="feishu",
+              type=click.Choice(["feishu", "ppt", "report", "poster", "minutes", "summary"]),
+              help="Document type to generate")
+@click.option("--title", "-T", default="", help="Document title")
+@click.option("--lang", "-l", default="zh", type=click.Choice(["zh", "en", "bilingual"]),
+              help="Language")
+def doc(doc_type: str, title: str, lang: str) -> None:
+    """Generate documents via Ame (助管)."""
+    from labos_core.agents.ame import Ame
+
+    ame = Ame()
+    console.print(f"\n[bold cyan]Ame is generating: {doc_type}[/bold cyan]\n")
+
+    async def run():
+        from labos_core.protocol.mii import SessionMessage, MessageType
+        msg = SessionMessage(
+            type=MessageType.TASK_ASSIGN,
+            sender="user",
+            content=title or f"Generate {doc_type} document",
+            metadata={"task_type": doc_type},
+        )
+        return await ame._route_task(doc_type, title or f"Generate {doc_type}", msg)
+
+    response = asyncio.run(run())
+    if response:
+        console.print(Markdown(response.content))
+
+
+@cli.command()
+def feishu() -> None:
+    """Generate the LabOS project introduction document for Feishu (实践测试)."""
+    from labos_core.agents.ame import Ame
+
+    ame = Ame()
+    console.print(Panel(
+        "[bold]Ame (助管) — Feishu Document Generator[/bold]\n\n"
+        "Generating LabOS project introduction document...\n"
+        "This is a practical test of Ame's documentation capabilities.",
+        title="📋 LabOS Feishu Document",
+        border_style="magenta",
+    ))
+
+    async def run():
+        from labos_core.protocol.mii import SessionMessage, MessageType
+        msg = SessionMessage(
+            type=MessageType.TASK_ASSIGN,
+            sender="user",
+            content="生成 LabOS 项目介绍飞书文档",
+            metadata={"task_type": "feishu_doc"},
+        )
+        return await ame.generate_feishu_doc("LabOS 项目介绍", msg)
+
+    response = asyncio.run(run())
+    if response:
+        # Show a preview
+        lines = response.content.split("\n")
+        preview = "\n".join(lines[:50])
+        console.print(Markdown(preview))
+        if len(lines) > 50:
+            console.print(f"\n[dim]... ({len(lines) - 50} more lines. Full document saved to file.)[/dim]")
+        console.print(f"\n[green]✅ Document generated and saved![/green]")
 
 
 if __name__ == "__main__":

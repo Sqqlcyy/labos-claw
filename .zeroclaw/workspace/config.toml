@@ -8,9 +8,9 @@ description = "LabOS Research Industrial Operating System - OpenClaw Parasite Ed
 philosophy = "AI is exoskeleton, humans are the brain. Mediocrity doesn't deserve research. LabOS only amplifies true genius."
 
 [workspace.agents]
-# The four core research agents
+# The five core agents (4 research + 1 admin)
 primary = "dr-reed"
-team = ["rick", "zoe", "alex"]
+team = ["rick", "zoe", "alex", "ame"]
 
 [workspace.protocol]
 name = ".mii"
@@ -52,6 +52,10 @@ constraint = "Must base analysis on published literature only"
 [workspace.protocol.ambition_constraint.alex]
 ambition = "Code must run and reproduce"
 constraint = "Must not modify original hyperparameters"
+
+[workspace.protocol.ambition_constraint.ame]
+ambition = "Record everything, format everything, make research look polished"
+constraint = "Must not participate in core research decisions; passive listener only"
 
 [workspace.gatekeeping]
 # Anti-mediocrity mechanism

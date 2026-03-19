@@ -87,6 +87,22 @@ AGENT_PROFILES: dict[str, AgentProfile] = {
         max_autonomous_actions=50,
         requires_human_approval_for=["git_push", "hyperparameter_change"],
     ),
+    "ame": AgentProfile(
+        name="ame",
+        codename="Ame",
+        role="The Admin",
+        ambition="Record everything, format everything, make research look polished",
+        constraint="Must not participate in core research decisions; passive listener only",
+        allowed_tools=[
+            "generate_ppt_outline", "generate_report", "generate_poster_content",
+            "log_experiment", "generate_feishu_doc", "generate_meeting_minutes",
+            "compile_weekly_summary", "format_for_channel",
+            "memory_store", "memory_recall", "file_read", "file_write",
+        ],
+        blocked_actions=["git_push", "docker_sandbox", "shell"],
+        max_autonomous_actions=30,
+        requires_human_approval_for=[],
+    ),
 }
 
 
